@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>CRM Workflow Tracker</title></head>
+<body>
+<h1>CRM Workflow Tracker</h1>
+<p id="summary">Loading...</p>
+<table border="1" cellpadding="6"><thead>
+<tr><th>Client</th><th>Department</th><th>Status</th><th>Assigned</th><th>Due</th></tr>
+</thead><tbody id="rows"></tbody></table>
+<script>
+fetch('/api/summary').then(r=>r.json()).then(s=>{
+  document.getElementById('summary').textContent =
+    'Delayed items: ' + s.delayed + ' | ' + JSON.stringify(s.by_status);
+});
+fetch('/api/items').then(r=>r.json()).then(items=>{
+  document.getElementById('rows').innerHTML = items.map(i =>
+    `<tr><td>${i.client_name}</td><td>${i.department}</td><td>${i.status}</td><td>${i.assigned_to||''}</td><td>${i.due_date||''}</td></tr>`
+  ).join('');
+});
+</script>
+</body></html>
